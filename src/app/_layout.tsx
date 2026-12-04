@@ -3,7 +3,7 @@ import { ActivityIndicator, View } from "react-native";
 import { AuthProvider, useAuth } from "../../context/AuthContext";
 
 function RootNavigator() {
-  const { user, loading } = useAuth();
+  const { user, loading, isVerified } = useAuth();
 
   if (loading) {
     return (
@@ -15,10 +15,17 @@ function RootNavigator() {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={!!user}>
+      {/* 1. Logged in AND email verified -> Home */}
+      <Stack.Protected guard={!!user && isVerified}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>
 
+      {/* 2. Logged in BUT email NOT verified -> Verify screen */}
+      <Stack.Protected guard={!!user && !isVerified}>
+        <Stack.Screen name="(auth)/verify-email" />
+      </Stack.Protected>
+
+      {/* 3. Logged out -> Sign In / Sign Up */}
       <Stack.Protected guard={!user}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
