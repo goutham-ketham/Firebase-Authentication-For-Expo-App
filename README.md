@@ -24,16 +24,17 @@ A complete, Expo Go–compatible authentication setup built with **Expo Router**
 │   └── firebase.ts               # Firebase app & AsyncStorage persistence setup
 ├── context/
 │   └── AuthContext.tsx           # Global auth state, actions, and verification helpers
-└── app/
-    ├── _layout.tsx               # Root navigator guarding (app) vs (auth)
-    ├── (auth)/
-    │   ├── _layout.tsx           # Auth stack guarding verify-email vs sign-in/sign-up
-    │   ├── sign-in.tsx           # Email/password login screen
-    │   ├── sign-up.tsx           # Account registration + verification email trigger
-    │   └── verify-email.tsx      # Email verification gate & status checker
-    └── (app)/
-        ├── _layout.tsx           # Protected app stack
-        └── index.tsx             # Protected home screen
+├── src
+    └── app/
+        ├── _layout.tsx               # Root navigator guarding (app) vs (auth)
+        ├── (auth)/
+        │   ├── _layout.tsx           # Auth stack guarding verify-email vs sign-in/sign-up
+        │   ├── sign-in.tsx           # Email/password login screen
+        │   ├── sign-up.tsx           # Account registration + verification email trigger
+        │   └── verify-email.tsx      # Email verification gate & status checker
+        └── (app)/
+            ├── _layout.tsx           # Protected app stack
+            └── index.tsx             # Protected home screen
 ```
 
 ---
